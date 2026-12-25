@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FunPay Helper</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2a37;
+      --muted: #6b7a90;
+      --border: #dbe5f2;
+      --accent: #4a89dc;
+      --accent-hover: #3a77c8;
+      --success: #22b573;
+      --danger: #e05252;
+      --danger-hover: #c93f3f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 330px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .popup {
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4a89dc 0%, #2f66b3 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(74, 137, 220, 0.28);
+    }
+
+    .header-text {
+      min-width: 0;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card {
+      margin: 0 0 12px;
+      padding: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(31, 42, 55, 0.05);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .status-dot {
+      flex: 0 0 auto;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #b7c3d3;
+    }
+
+    .card.is-saved .status-dot {
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(34, 181, 115, 0.16);
+    }
+
+    .status-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .card.is-saved .status-text {
+      color: #178a56;
+    }
+
+    .lot-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card.is-empty .lot-title {
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--muted);
+      -webkit-line-clamp: unset;
+    }
+
+    .lot-meta {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .lot-meta:empty {
+      display: none;
+    }
+
+    .clear-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 38px;
+      margin: 0;
+      padding: 9px 16px;
+      border: 1px solid #f0c2c2;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .clear-btn:hover:not(:disabled) {
+      background: #fdeeee;
+      border-color: #e79c9c;
+      color: var(--danger-hover);
+    }
+
+    .clear-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .clear-btn:focus-visible {
+      outline: 2px solid #7fb0ff;
+      outline-offset: 2px;
+    }
+
+    .clear-btn:disabled {
+      background: #f1f4f8;
+      border-color: #e1e8f0;
+      color: #a3b0c0;
+      cursor: default;
+    }
+
+    .hint {
+      margin: 10px 2px 0;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <div class="logo" aria-hidden="true">FP</div>
+      <div class="header-text">
+        <h1 class="title">FunPay Helper</h1>
+        <p class="subtitle">Копирование лотов и перевод RU → EN</p>
+      </div>
+    </header>
+
+    <section id="lotCard" class="card is-empty" aria-live="polite">
+      <div class="status-row">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText" class="status-text">Лот не сохранён</span>
+      </div>
+      <p id="lotTitle" class="lot-title">Откройте страницу предложения FunPay и нажмите «📋 Скопировать лот».</p>
+      <div id="lotMeta" class="lot-meta"></div>
+    </section>
+
+    <button id="clearBtn" type="button" class="clear-btn" disabled>Очистить</button>
+
+    <p class="hint">
+      «Вставить» и «Перевести RU → EN» находятся в форме редактирования лота на FunPay.
+    </p>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

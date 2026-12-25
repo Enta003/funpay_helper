@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "FunPay Helper — копирование лотов и перевод RU → EN",
+  "short_name": "FunPay Helper",
+  "version": "1.0.0",
+  "description": "Копирует чужие лоты FunPay, вставляет их в форму редактирования и переводит описания с русского на английский.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://funpay.com/*",
+    "https://*.funpay.com/*",
+    "https://translate.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://funpay.com/*",
+        "https://*.funpay.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "FunPay Helper",
+    "default_popup": "popup.html"
+  }
+}

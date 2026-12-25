@@ -1,0 +1,254 @@
+/* FunPay Helper — стили кнопок, панели и уведомлений.
+   Все классы имеют префикс fp-helper-, чтобы не конфликтовать со стилями FunPay. */
+
+/* --------------------------------------------------------------------------
+   Кнопки
+   -------------------------------------------------------------------------- */
+
+.fp-helper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 38px;
+  margin: 0;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
+  outline: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.05s ease, opacity 0.15s ease;
+}
+
+.fp-helper-btn:hover {
+  text-decoration: none;
+}
+
+.fp-helper-btn:active {
+  transform: translateY(1px);
+}
+
+.fp-helper-btn:focus-visible {
+  outline: 2px solid #7fb0ff;
+  outline-offset: 2px;
+}
+
+.fp-helper-btn:disabled {
+  opacity: 0.65;
+  cursor: progress;
+  transform: none;
+}
+
+/* Кнопка на странице предложения */
+.fp-helper-btn-copy {
+  background-color: #4a89dc;
+  border-color: #4a89dc;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(74, 137, 220, 0.28);
+}
+
+.fp-helper-btn-copy:hover {
+  background-color: #3a77c8;
+  border-color: #3a77c8;
+  color: #ffffff;
+}
+
+/* Кнопки в форме редактирования */
+.fp-helper-btn-primary {
+  background-color: #4a89dc;
+  border-color: #4a89dc;
+  color: #ffffff;
+}
+
+.fp-helper-btn-primary:hover {
+  background-color: #3a77c8;
+  border-color: #3a77c8;
+  color: #ffffff;
+}
+
+.fp-helper-btn-secondary {
+  background-color: #ffffff;
+  border-color: #b7cdea;
+  color: #2f66b3;
+}
+
+.fp-helper-btn-secondary:hover {
+  background-color: #eaf2fc;
+  border-color: #8fb2e3;
+  color: #24528f;
+}
+
+/* Кнопка «Скопировать, вставить и перевести» на странице предложения */
+.fp-helper-btn-accent {
+  background-color: #f39c12;
+  border-color: #f39c12;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(243, 156, 18, 0.28);
+}
+
+.fp-helper-btn-accent:hover {
+  background-color: #e08e0b;
+  border-color: #e08e0b;
+  color: #ffffff;
+}
+
+.fp-helper-busy {
+  cursor: progress;
+}
+
+/* Кнопка быстрой вставки рядом с «Добавить предложение» на странице /lots/…/trade */
+.fp-helper-quick-paste {
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   Блок кнопки на странице предложения
+   -------------------------------------------------------------------------- */
+
+.fp-helper-copy-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 0 0 16px 0;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Панель кнопок вверху формы редактирования лота
+   -------------------------------------------------------------------------- */
+
+.form-offer-editor .fp-helper-toolbar,
+.fp-helper-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 16px 0;
+  padding: 12px;
+  background-color: #f3f7fc;
+  border: 1px solid #d7e4f5;
+  border-radius: 8px;
+}
+
+.fp-helper-toolbar .fp-helper-btn {
+  flex: 0 1 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Всплывающие уведомления
+   -------------------------------------------------------------------------- */
+
+#fp-helper-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.fp-helper-toast {
+  box-sizing: border-box;
+  max-width: min(420px, calc(100vw - 40px));
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-left: 4px solid #2ecc71;
+  background-color: #1f2a37;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  word-break: break-word;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fp-helper-toast-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fp-helper-toast-success {
+  border-left-color: #2ecc71;
+}
+
+.fp-helper-toast-error {
+  border-left-color: #ef4444;
+}
+
+.fp-helper-toast-warning {
+  border-left-color: #f59e0b;
+}
+
+.fp-helper-toast-info {
+  border-left-color: #3b82f6;
+}
+
+/* --------------------------------------------------------------------------
+   Адаптивность и доступность
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .fp-helper-copy-wrap {
+    margin-bottom: 12px;
+  }
+
+  .fp-helper-btn {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .form-offer-editor .fp-helper-toolbar,
+  .fp-helper-toolbar {
+    padding: 10px;
+  }
+
+  .fp-helper-toolbar .fp-helper-btn {
+    flex: 1 1 100%;
+  }
+
+  #fp-helper-toast {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    align-items: stretch;
+  }
+
+  .fp-helper-toast {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-helper-btn,
+  .fp-helper-toast {
+    transition: none;
+  }
+}
